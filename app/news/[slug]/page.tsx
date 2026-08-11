@@ -1,0 +1,5 @@
+import { notFound } from 'next/navigation'
+import { InteriorPage, StandardContent } from '@/app/site-pages'
+const titles:Record<string,string>={'northbridge-students-robotics':'Northbridge students win regional robotics challenge','spring-arts-festival':'Spring Arts Festival 2026','new-academic-year':'Welcome to the new academic year'}
+export function generateStaticParams(){return Object.keys(titles).map(slug=>({slug}))}
+export default async function NewsStory({params}:{params:Promise<{slug:string}>}){const {slug}=await params;if(!titles[slug])notFound();return <InteriorPage eyebrow="Northbridge news" title={titles[slug]} intro="A fictional editorial story from the Northbridge community."><StandardContent title="Curiosity becomes momentum." paragraphs={['Our students brought imagination, teamwork and a working prototype to the Tangier finals. The experience was as much about listening and iterating as it was about the final result.','At Northbridge, we make room for the kind of learning that is difficult to measure but impossible to forget: the moment a question becomes an idea, and an idea becomes something shared.']}/></InteriorPage>}
